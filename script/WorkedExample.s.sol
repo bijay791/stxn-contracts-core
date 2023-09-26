@@ -13,8 +13,8 @@ import "./CleanupContract.sol";
 contract WorkedExampleScript is Script {
     function run() external {
         uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY1");
-        uint256 pusherPrivateKey = vm.envUint("PUSHER_PRIVATE_KEY2");
-        uint256 fillerPrivateKey = vm.envUint("FILLER_PRIVATE_KEY3");
+        uint256 pusherPrivateKey = vm.envUint("PRIVATE_KEY2");
+        uint256 fillerPrivateKey = vm.envUint("PRIVATE_KEY3");
 
         address pusher = vm.addr(pusherPrivateKey);
         address filler = vm.addr(fillerPrivateKey);
