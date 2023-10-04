@@ -6,7 +6,7 @@ import "forge-std/Vm.sol";
 
 import "../src/lamination/Laminator.sol";
 import "../src/timetravel/CallBreaker.sol";
-import "../src/examples/PnP.sol";
+import "../test/examples/PnP.sol";
 
 contract PnPExampleScript is Script {
     function run() external {
