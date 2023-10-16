@@ -18,12 +18,13 @@ contract TemporalExampleTest is Script, TemporalExampleLib {
 
     address pusher = vm.addr(pusherPrivateKey);
     address filler = vm.addr(fillerPrivateKey);
+    address deployer = vm.addr(deployerPrivateKey);
 
     function setUp() external {
         // start deployer land
-        vm.startBroadcast(deployerPrivateKey);
+        vm.startPrank(deployer);
         deployerLand(pusher);
-        vm.stopBroadcast();
+        vm.stopPrank();
 
         // Label operations in the run function.
         vm.label(pusher, "pusher");
@@ -34,16 +35,16 @@ contract TemporalExampleTest is Script, TemporalExampleLib {
     function test_temporal_run() external {
         uint256 laminatorSequenceNumber;
 
-        vm.startBroadcast(pusherPrivateKey);
+        vm.startPrank(pusher);
         laminatorSequenceNumber = userLand();
-        vm.stopBroadcast();
+        vm.stopPrank();
 
         // go forward in time
         vm.roll(block.number + 2);
 
-        vm.startBroadcast(fillerPrivateKey);
+        vm.startPrank(filler);
         solverLand(laminatorSequenceNumber, filler);
-        vm.stopBroadcast();
+        vm.stopPrank();
 
         assert(erc20a.balanceOf(filler) == 10);
         assert(!callbreaker.isPortalOpen());
