@@ -21,6 +21,9 @@ contract WorkedExampleTest is Test, WorkedExampleLib {
         pusher = address(200);
         filler = address(300);
 
+        // give the pusher some eth
+        vm.deal(pusherLaminated, 100 ether);
+
         // start deployer land
         vm.startPrank(deployer);
         deployerLand(pusher, filler);
@@ -32,7 +35,7 @@ contract WorkedExampleTest is Test, WorkedExampleLib {
         vm.label(filler, "filler");
     }
 
-    function testFail_run1() external {
+    function testrun1() external {
         uint256 laminatorSequenceNumber;
 
         vm.startPrank(pusher);
@@ -54,6 +57,6 @@ contract WorkedExampleTest is Test, WorkedExampleLib {
 
         (bool init, CallObject[] memory co) = LaminatedProxy(pusherLaminated).viewDeferredCall(laminatorSequenceNumber);
         // Test should fail here because we already solved and cleared the tx!
-        assertTrue(init);
+        assertFalse(init);
     }
 }
