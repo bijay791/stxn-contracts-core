@@ -32,10 +32,6 @@ contract LimitOrderTest is Test, LimitOrderExampleLib {
     }
 
     function testLimitOrder() external {
-        // Disable running this test on local -- should run as fork test environment.
-        if (block.number == 1) {
-            return;
-        }
         uint256 laminatorSequenceNumber;
 
         vm.startPrank(pusher);
